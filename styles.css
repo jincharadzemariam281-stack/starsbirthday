@@ -1,0 +1,591 @@
+/* ==========================================================================
+   STAR'S 15TH BIRTHDAY - PASTEL BABY PINK & PINK DINO RUNNER
+   ========================================================================== */
+
+:root {
+    --bg-pink: #FFE5EC;
+    --card-bg: #FFFFFF;
+    --pink-primary: #FF85A2;
+    --pink-dark: #FF537C;
+    --pink-soft: #FFC0CB;
+    --lavender-soft: #F0E6FF;
+    --text-color: #4A3E4E;
+    --text-muted: #8A7A90;
+    
+    --font-hand: 'Caveat', cursive;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-pink);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background-image: 
+        radial-gradient(circle at 20% 20%, #FFF0F5 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, #F0E6FF 0%, transparent 50%);
+}
+
+/* Floating Hearts Background Canvas */
+#hearts-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==========================================================================
+   1. OPENING PAPER NOTE OVERLAY
+   ========================================================================== */
+.intro-note-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(74, 62, 78, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.intro-note-overlay.fade-out {
+    opacity: 0;
+    transform: scale(0.9) translateY(-30px);
+    pointer-events: none;
+}
+
+.paper-note {
+    background: #FFFDF9;
+    padding: 40px 36px 36px;
+    border-radius: 4px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: rotate(-2deg);
+    border: 1px solid rgba(0,0,0,0.06);
+    animation: popNote 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.washi-tape-top {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1deg);
+    width: 100px;
+    height: 28px;
+    background: rgba(255, 192, 203, 0.8);
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.4) 6px, rgba(255,255,255,0.4) 12px);
+    border: 1px dashed rgba(255, 133, 162, 0.4);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.paper-stamp {
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    color: var(--pink-primary);
+    background: var(--bg-pink);
+    padding: 2px 14px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.note-handwriting {
+    font-family: var(--font-hand);
+    font-size: 2.4rem;
+    line-height: 1.3;
+    color: #2D2330;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.note-subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.open-note-btn {
+    background: linear-gradient(135deg, var(--pink-primary) 0%, var(--pink-dark) 100%);
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 83, 124, 0.35);
+    transition: all 0.25s ease;
+}
+
+.open-note-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 83, 124, 0.45);
+}
+
+@keyframes popNote {
+    from { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+    to { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+
+/* ==========================================================================
+   2. MAIN APP & HEADER
+   ========================================================================== */
+.main-app {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+    transition: opacity 0.5s ease;
+}
+
+.hidden-initial {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.badge-ribbon {
+    display: inline-block;
+    background: var(--lavender-soft);
+    border: 2px dashed #9D74E8;
+    color: #7B42D6;
+    font-family: var(--font-hand);
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 4px 18px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.main-title {
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    color: var(--text-color);
+    line-height: 1.2;
+}
+
+.highlight {
+    color: var(--pink-primary);
+    font-family: var(--font-hand);
+    font-size: 3.8rem;
+}
+
+.sub-title {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: 6px;
+}
+
+
+/* ==========================================================================
+   3. PINK DINO RUNNER GAME
+   ========================================================================== */
+.game-section {
+    margin-bottom: 50px;
+}
+
+.game-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(255, 133, 162, 0.2);
+    border: 3px solid var(--pink-soft);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.game-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.game-title-group h2 {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+}
+
+.game-icon {
+    font-size: 1.6rem;
+}
+
+.score-display {
+    background: var(--bg-pink);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    color: var(--pink-dark);
+    border: 1px solid var(--pink-soft);
+}
+
+.dino-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFDF9;
+    border: 2px solid var(--pink-soft);
+}
+
+#dino-canvas {
+    width: 100%;
+    height: 180px;
+    display: block;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 229, 236, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+.game-overlay h3 {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    color: var(--pink-dark);
+}
+
+.btn-primary {
+    background: var(--pink-primary);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 133, 162, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+.game-controls {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.btn-jump {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink-primary) 0%, var(--pink-dark) 100%);
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 83, 124, 0.3);
+    transition: transform 0.15s ease;
+}
+
+.btn-jump:active {
+    transform: scale(0.98);
+}
+
+.game-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+
+/* ==========================================================================
+   4. INTERACTIVE BIRTHDAY CAKE & CANDLES
+   ========================================================================== */
+.cake-card {
+    background: white;
+    border-radius: 28px;
+    padding: 40px 24px;
+    box-shadow: 0 12px 32px rgba(255, 133, 162, 0.2);
+    border: 3px solid var(--pink-soft);
+    text-align: center;
+    position: relative;
+}
+
+.section-tag {
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    color: var(--pink-primary);
+}
+
+.cake-section-title {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+}
+
+.cake-desc {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.cake-controls-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-pill {
+    background: var(--bg-pink);
+    color: var(--pink-dark);
+    border: 2px solid var(--pink-soft);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-pill:hover {
+    background: var(--pink-primary);
+    color: white;
+}
+
+.btn-pill.song {
+    background: var(--lavender-soft);
+    color: #7B42D6;
+    border-color: #D8C2FC;
+}
+
+.btn-pill.outline {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--text-muted);
+}
+
+/* 3D Cute Pink Cake Graphics */
+.cake-wrapper {
+    position: relative;
+    width: 260px;
+    margin: 20px auto 30px;
+}
+
+.cake-stand {
+    width: 280px;
+    height: 14px;
+    background: #EAE3D9;
+    border-radius: 10px;
+    margin: 0 auto;
+    position: relative;
+    left: -10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.pink-cake {
+    width: 220px;
+    margin: 0 auto;
+    position: relative;
+    bottom: 5px;
+}
+
+.cake-base {
+    height: 60px;
+    background: linear-gradient(180deg, #FFB6C1 0%, #FFA0B4 100%);
+    border-radius: 0 0 16px 16px;
+    border: 2px solid #FF8EA6;
+}
+
+.cake-mid {
+    height: 50px;
+    background: var(--bg-pink);
+    border-left: 2px solid #FF8EA6;
+    border-right: 2px solid #FF8EA6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cake-text {
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--pink-dark);
+}
+
+.cake-top {
+    height: 45px;
+    background: #FFF0F5;
+    border-radius: 16px 16px 0 0;
+    border: 2px solid #FF8EA6;
+    border-bottom: none;
+    position: relative;
+}
+
+.drips {
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-image: radial-gradient(circle at 8px 0, #FFF0F5 10px, transparent 11px);
+    background-size: 20px 12px;
+    background-repeat: repeat-x;
+}
+
+.toppings {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+}
+
+/* 15 Candles */
+.candles-container {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.candle {
+    width: 10px;
+    height: 40px;
+    background: linear-gradient(180deg, #FFF 0%, #FFC0CB 100%);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    border: 1px solid #FF8EA6;
+    cursor: pointer;
+}
+
+.wick {
+    width: 2px;
+    height: 6px;
+    background: #444;
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.flame {
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(ellipse at 50% 50%, #FFF 0%, #FFD700 40%, #FF4500 100%);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #FFD700;
+    animation: flicker 0.6s ease-in-out infinite alternate;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.candle.blown-out .flame {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) rotate(-3deg); }
+    100% { transform: translateX(-50%) rotate(3deg); }
+}
+
+/* Wish Popup Card */
+.wish-card {
+    background: var(--bg-pink);
+    border: 2px dashed var(--pink-primary);
+    padding: 24px;
+    border-radius: 20px;
+    margin-top: 24px;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.star-icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.wish-card h3 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--pink-dark);
+    margin-bottom: 8px;
+}
+
+.friend-sig {
+    font-family: var(--font-hand);
+    font-size: 1.6rem;
+    color: var(--pink-primary);
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.sparkle-row {
+    margin-top: 8px;
+    font-size: 1.2rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}

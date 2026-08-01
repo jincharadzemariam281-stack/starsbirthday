@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Star! 💕 | Sweet 15 Birthday</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Floating Background Hearts Canvas -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- 1. OPENING PAPER NOTE OVERLAY -->
+    <div id="intro-note-overlay" class="intro-note-overlay">
+        <div class="paper-note">
+            <div class="washi-tape-top"></div>
+            <div class="paper-stamp">Sweet 15 💌</div>
+            <p class="note-handwriting">
+                hi star from ur friend zamaka 💕
+            </p>
+            <p class="note-subtext">Click note to open your birthday surprise ✨</p>
+            <button id="open-note-btn" class="open-note-btn">Open Note 🎀</button>
+        </div>
+    </div>
+
+
+    <!-- MAIN CELEBRATION APP (REVEALED AFTER NOTE DISAPPEARS) -->
+    <div id="main-app" class="main-app hidden-initial">
+
+        <header class="header">
+            <div class="badge-ribbon">
+                <span>Sweet 15th Birthday</span>
+            </div>
+            <h1 class="main-title">Happy Birthday, <span class="highlight">Star</span>! ✨</h1>
+            <p class="sub-title">From your friend Zamaka 💕</p>
+        </header>
+
+        <!-- PINK DINO RUNNER GAME SECTION -->
+        <section class="game-section">
+            <div class="game-card">
+                <div class="game-header">
+                    <div class="game-title-group">
+                        <span class="game-icon">🦖</span>
+                        <h2>Pink Dino Birthday Run!</h2>
+                    </div>
+                    <div class="score-display">
+                        <span>Score: </span>
+                        <strong id="dino-score">0</strong> / 100
+                    </div>
+                </div>
+
+                <div class="dino-canvas-wrapper">
+                    <canvas id="dino-canvas" width="650" height="180"></canvas>
+                    
+                    <!-- Game Over Overlay -->
+                    <div id="game-over-overlay" class="game-overlay hidden">
+                        <h3>Oops! Try Again! 🌸</h3>
+                        <p id="final-score-text">Score: 0</p>
+                        <button id="restart-game-btn" class="btn-primary">Play Again 🔄</button>
+                    </div>
+
+                    <!-- Level Complete / 100 Score Overlay -->
+                    <div id="game-win-overlay" class="game-overlay win hidden">
+                        <h3>🎉 100 POINTS REACHED! 🍰</h3>
+                        <p>Star unlocked her birthday cake & song!</p>
+                        <button id="scroll-to-cake-btn" class="btn-primary">Go to Birthday Cake 🎂</button>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="dino-jump-btn" class="btn-jump">TAP OR SPACEBAR TO JUMP 🌸</button>
+                    <p class="game-hint">Tip: Reach 100 points to play the Happy Birthday song & unlock Star's cake! 🎂</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE CAKE & CANDLE SECTION -->
+        <section id="cake-section" class="cake-section">
+            <div class="cake-card">
+                <div class="washi-tape-top"></div>
+                
+                <span class="section-tag">✨ Make a Wish</span>
+                <h2 class="cake-section-title">Star's 15th Birthday Cake 🎂</h2>
+                <p class="cake-desc">Blow into your mic or click candles to blow them out!</p>
+
+                <div class="cake-controls-bar">
+                    <button id="mic-blow-btn" class="btn-pill">🎤 Enable Mic Blow</button>
+                    <button id="play-song-btn" class="btn-pill song">🎵 Play Birthday Song</button>
+                    <button id="relight-btn" class="btn-pill outline">🔥 Relight</button>
+                </div>
+
+                <!-- Handcrafted Cute Pink Cake -->
+                <div class="cake-wrapper">
+                    <div class="cake-stand"></div>
+                    <div class="pink-cake">
+                        <!-- 15 Candles Grid -->
+                        <div class="candles-container" id="candles-container">
+                            <!-- Injected via JS -->
+                        </div>
+                        
+                        <div class="cake-top">
+                            <div class="drips"></div>
+                            <div class="toppings">
+                                <span>🍓</span><span>✨</span><span>🌸</span><span>✨</span><span>🍓</span>
+                            </div>
+                        </div>
+                        <div class="cake-mid">
+                            <span class="cake-text">Happy 15 Star</span>
+                        </div>
+                        <div class="cake-base"></div>
+                    </div>
+                </div>
+
+                <!-- Wish Star Popup -->
+                <div id="wish-card" class="wish-card hidden">
+                    <div class="star-icon">⭐</div>
+                    <h3>Make a Wish, Star! ✨</h3>
+                    <p>All 15 candles are blown out! May all your 15th birthday wishes come true! 💕</p>
+                    <p class="friend-sig">- With love from Zamaka 💖</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>Made with 💕 for Star's 15th Birthday from Zamaka</p>
+            <div class="sparkle-row">💖 🌸 🎀 🌸 💖</div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
